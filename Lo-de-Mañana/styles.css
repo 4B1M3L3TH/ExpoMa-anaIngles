@@ -165,7 +165,6 @@ body {
 /* Placeholder para imágenes: adaptan su tamaño a la imagen y no invaden el área de texto */
 .image-placeholder {
     background-color: #374151;
-    border: 2px dashed #6EE7B7; /* borde opcional para indicar lugar de la imagen */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -270,3 +269,4 @@ body {
     /* Aseguramos que el placeholder no supere el área disponible del slide */
     max-height: calc(100% - 48px); /* deja algo de espacio para el padding/texto */
 }
+
