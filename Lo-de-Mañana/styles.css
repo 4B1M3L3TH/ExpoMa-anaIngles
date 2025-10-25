@@ -1,0 +1,272 @@
+/* styles.css — extracted custom styles from index.html */
+
+/* Estilos personalizados para la presentación */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #111827; /* Gris oscuro/casi negro */
+    color: #F9FAFB; /* Texto claro */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+#presentation-container {
+    width: 90%;
+    max-width: 1000px;
+    height: 600px;
+    position: relative;
+    background: #1F2937;
+    border-radius: 1.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), 0 0 15px rgba(34, 197, 94, 0.3);
+    border: 1px solid #374151;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 3rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease-in-out, visibility 0.6s;
+    overflow-y: auto;
+}
+
+/* Tamaños de imagen para presentación: fáciles de ajustar */
+:root {
+    /* escritorio */
+    --pres-img-width: 480px;
+    --pres-img-height: 320px;
+    /* tablet/móvil */
+    --pres-img-width-sm: 320px;
+    --pres-img-height-sm: 200px;
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Estilos de texto deportivo */
+.slide h1, .slide h2 {
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #22C55E;
+    border-bottom: 3px solid #22C55E;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.slide h1 {
+    font-size: 3rem;
+    text-align: center;
+    border-bottom: none;
+    text-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+}
+
+.slide h2 {
+    font-size: 2.25rem;
+}
+
+.slide ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.slide li {
+    font-size: 1.125rem;
+    line-height: 1.75;
+    margin-bottom: 1rem;
+    padding-left: 2rem;
+    position: relative;
+}
+
+/* Viñeta personalizada con forma de balón (simple) */
+.slide li::before {
+    content: '⚽';
+    position: absolute;
+    left: 0;
+    top: 2px;
+    font-size: 1rem;
+    color: #22C55E;
+}
+
+.slide p {
+    font-size: 1.125rem;
+    line-height: 1.75;
+    margin-bottom: 1rem;
+}
+
+.slide strong {
+    color: #A5F3FC;
+    font-weight: 700;
+}
+
+/* Controles de navegación */
+#navigation-controls {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 1.5rem;
+    z-index: 10;
+}
+
+#navigation-controls button {
+    background-color: #22C55E;
+    color: #111827;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 9999px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+#navigation-controls button:hover {
+    background-color: #16A34A;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px rgba(34, 197, 94, 0.2);
+}
+
+#navigation-controls button:disabled {
+    background-color: #4B5563;
+    color: #9CA3AF;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Contador de diapositivas */
+#slide-counter {
+    position: absolute;
+    bottom: 2.5rem;
+    right: 3rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #9CA3AF;
+    z-index: 10;
+}
+
+/* Placeholder para imágenes: adaptan su tamaño a la imagen y no invaden el área de texto */
+.image-placeholder {
+    background-color: #374151;
+    border: 2px dashed #6EE7B7; /* borde opcional para indicar lugar de la imagen */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9CA3AF;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    text-align: center;
+    overflow: hidden; /* evita overflow visual */
+    width: 100%;
+    /* For presentation we use a fixed (but responsive) box for images */
+    max-width: var(--pres-img-width);
+    height: var(--pres-img-height);
+    border-radius: 0.5rem;
+}
+.image-placeholder img {
+    display: block; /* quita espacio en línea */
+    width: 100%;
+    height: 100%; /* llenará el contenedor de presentación */
+    object-fit: cover; /* recorta suavemente para mantener consistencia visual */
+}
+
+/* Media query para pantallas más pequeñas */
+@media (max-width: 768px) {
+    #presentation-container {
+        width: 95%;
+        height: 90vh;
+    }
+    .slide {
+        padding: 2rem 1.5rem;
+    }
+    .slide h1 {
+        font-size: 2.25rem;
+    }
+    .slide h2 {
+        font-size: 1.75rem;
+    }
+    .slide p, .slide li {
+        font-size: 1rem;
+    }
+    #navigation-controls {
+        bottom: 1.5rem;
+    }
+    #slide-counter {
+        bottom: 2rem;
+        right: 1.5rem;
+    }
+    .image-placeholder {
+        height: var(--pres-img-height-sm); /* Menor altura en móvil */
+        max-width: var(--pres-img-width-sm);
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .slide-with-image {
+        flex-direction: column; /* Apilar en móvil */
+        justify-content: flex-start;
+        overflow-y: auto; /* Permitir scroll */
+    }
+    .slide-with-image .text-content, .slide-with-image .image-content {
+        width: 100%;
+    }
+    .slide-with-image .image-content {
+        margin-top: 1.5rem;
+    }
+}
+
+/* If viewport is narrower than the presentation image width, allow the image box to shrink */
+@media (max-width: 520px) {
+    .image-placeholder {
+        max-width: 90%;
+        height: calc(var(--pres-img-height-sm) * 0.9);
+    }
+    .slide-with-image .text-content, .slide-with-image .image-content {
+        width: 100%;
+    }
+}
+
+/* Estilos específicos para diapositivas con imagen para dividir el contenido */
+.slide-with-image {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start; /* alinea arriba para evitar que la imagen centre verticalmente y empuje texto */
+    gap: 2rem;
+}
+.slide-with-image .text-content {
+    flex: 1 1 55%; /* ocupa la mayor parte del espacio por defecto */
+    min-width: 220px; /* evita que el texto se haga demasiado estrecho */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.slide-with-image .image-content {
+    flex: 0 0 auto; /* tamaño controlado por el placeholder */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+}
+
+/* Si el contenido de imagen es muy alto, limitamos su altura al área disponible del slide */
+.slide-with-image .image-content .image-placeholder {
+    /* Aseguramos que el placeholder no supere el área disponible del slide */
+    max-height: calc(100% - 48px); /* deja algo de espacio para el padding/texto */
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentation: Football</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Custom styles moved to external file -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="h-full">
+
+    <div id="presentation-container">
+        
+        <!-- Diapositiva 1: Título --><section class="slide active flex-col items-center justify-center text-center">
+            <h1>Football: The King of Sports</h1>
+            <div class="image-placeholder w-2/3 h-48 rounded-lg mt-8 text-xl">
+                <img src="images/canva-running-soccer-player.-soccer-football-background.-MAFIyNgtmjc.jpg" alt="Title image"></div>
+        </section>
+
+        <!-- Diapositiva 2: ¿Qué es? --><section class="slide slide-with-image">
+            <div class="text-content">
+                <h2>What is Football?</h2>
+                <p>Football (or <strong>*soccer*</strong>) is the world's most popular sport. It's played by two teams of eleven players, using their feet to score a goal.</p>
+                <ul>
+                    <li><strong>Popularity:</strong> Over 4 billion fans worldwide.</li>
+                    <li><strong>Simplicity:</strong> Simple rules make it easy to play anywhere.</li>
+                    <li><strong>Passion:</strong> It creates immense passion, loyalty, and a sense of community.</li>
+                </ul>
+            </div>
+            <div class="image-content">
+                <div class="image-placeholder w-full h-full rounded-lg">
+                    <img src="images/view-soccer-field_23-2150887463.jpg" alt="Football match"></div>
+            </div>
+        </section>
+
+        <!-- Diapositiva 3: Orígenes --><section class="slide slide-with-image">
+            <div class="text-content">
+                <h2>The Origins of the Game</h2>
+                <p>While modern football was codified in England, similar games are ancient.</p>
+                <ul class="space-y-4">
+                    <li>
+                        <strong>Ancient Roots:</strong> Games like 'Cuju' in China and 'Pok-ta-Pok' by the Mayans involved kicking a ball.
+                    </li>
+                    <li>
+                        <strong>Modern Birth (1863):</strong> The Football Association (FA) was founded in London, standardizing the rules and separating football from rugby.
+                    </li>
+                </ul>
+            </div>
+            <div class="image-content">
+                <div class="image-placeholder w-full h-full rounded-lg">
+                <img src="images/FA_crest_2009.svg.png" alt="Ancient football"></div>
+            </div>
+        </section>
+
+        <!-- Diapositiva 4: Reglas Básicas --><section class="slide slide-with-image">
+            <div class="text-content">
+                <h2>How to Play (Basic Rules)</h2>
+                <ul class="grid grid-cols-1 gap-x-8"> <!-- Quitado md:grid-cols-2 para que las reglas se vean mejor en una columna si la imagen es grande --><li><strong>Objective:</strong> Score more goals than the opponent.</li>
+                    <li><strong>Players:</strong> 11 per team (including a goalkeeper).</li>
+                    <li><strong>Duration:</strong> Two 45-minute halves with a 15-minute break.</li>
+                    <li><strong>Goalkeeper:</strong> The only player who can use hands, but only in their penalty area.</li>
+                    <li><strong>Fouls:</strong> Kicking or pushing opponents results in a free kick. Serious fouls get a yellow (warning) or red (expulsion) card.</li>
+                    <li><strong>Offside:</strong> A complex rule about a player's position when receiving a pass.</li>
+                </ul>
+            </div>
+            <div class="image-content">
+                <div class="image-placeholder w-full h-full rounded-lg">
+                    <img src="images/tl.webp" alt="Football rules"></div>
+            </div>
+        </section>
+
+        <!-- Diapositiva 5: Potencias (Selecciones) --><section class="slide slide-with-image">
+            <div class="text-content">
+                <h2>National Team Powerhouses</h2>
+                <p>Based on World Cup wins. Europe and South America dominate.</p>
+                <ul class="grid grid-cols-2 gap-4">
+                    <li><strong>Brazil (5 Cups):</strong> Famous for 'Joga Bonito' (The Beautiful Game).</li>
+                    <li><strong>Germany (4 Cups):</strong> Known for efficiency and tactical discipline.</li>
+                    <li><strong>Italy (4 Cups):</strong> Masters of defense and tactics.</li>
+                    <li><strong>Argentina (3 Cups):</strong> A nation of immense passion; home of Maradona and Messi.</li>
+                </ul>
+            </div>
+            <div class="image-content">
+                <div class="image-placeholder w-full h-full rounded-lg">
+                    <img src="images/campeones-del-mundo-historicos.jpg" alt="National teams"> </div>
+            </div>
+        </section>
+        
+        <!-- Diapositiva 6: Copa del Mundo --><section class="slide slide-with-image">
+            <div class="text-content">
+                <h2>The Pinnacle: The FIFA World Cup</h2>
+                <ul>
+                    <li><strong>Frequency:</strong> Held every four years.</li>
+                    <li><strong>Organizer:</strong> FIFA.</li>
+                    <li><strong>Impact:</strong> The most-watched sporting event on the planet. The world stops for one month.</li>
+                    <li><strong>Reach:</strong> Unites people of all cultures, races, and religions.</li>
+                </ul>
+            </div>
+            <div class="image-content">
+                <div class="image-placeholder w-full h-full rounded-lg">
+                    <img src="images/image.png" alt="World Cup"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Controles --><div id="navigation-controls">
+        <button id="prev-btn" aria-label="Previous slide">Previous</button>
+        <button id="next-btn" aria-label="Next slide">Next</button>
+    </div>
+    
+    <!-- Contador --><div id="slide-counter">
+        <span id="current-slide-num">1</span> / <span id="total-slides-num"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
